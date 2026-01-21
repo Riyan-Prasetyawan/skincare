@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & Tips Skincare - UIXSHUVO</title>
+    
+    <meta name="description" content="Temukan tips skincare terbaru, panduan bahan aktif, dan solusi masalah kulit di Blog UIXSHUVO.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. GLOBAL VARIABLES --- */
+        :root {
+            --bg-color: #FDFBF7;
+            --card-bg: #FFFFFF;
+            --text-dark: #2C2C2C;
+            --text-light: #666666;
+            --accent-color: #A67C52; /* Earthy Brown */
+            --tag-bg: #D32F2F; /* Merah untuk Label Tag */
+            --border-color: #E0E0E0;
+            --wa-green: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--text-dark); }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { max-width: 100%; display: block; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- 2. HEADER --- */
+        header {
+            padding: 20px 0;
+            background: var(--bg-color);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 1000;
+        }
+        
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo { 
+            font-size: 24px; font-weight: 700; letter-spacing: 1px; 
+            display: flex; align-items: center; gap: 8px; color: var(--text-dark);
+        }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-size: 14px; font-weight: 500; position: relative; }
+        .nav-links a:hover, .nav-links a.active { font-weight: 600; color: var(--accent-color); }
+
+        .header-icons { display: flex; gap: 20px; font-size: 18px; cursor: pointer; }
+        .mobile-toggle { display: none; font-size: 24px; cursor: pointer; }
+
+        /* --- 3. PAGE TITLE & BREADCRUMB --- */
+        .page-header-section {
+            padding: 40px 0;
+            background-color: var(--bg-color);
+        }
+        
+        .breadcrumb {
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        .breadcrumb span { margin: 0 5px; color: #ccc; }
+        
+        .page-title {
+            font-size: 36px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        /* --- 4. BLOG LISTING GRID (The Main Change) --- */
+        .blog-listing {
+            padding-bottom: 80px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 Kolom sesuai gambar */
+            gap: 30px;
+        }
+
+        /* Card Style */
+        .news-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid transparent;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-color: #f0f0f0;
+        }
+
+        /* Image Wrapper & Tag */
+        .card-thumb {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .card-thumb img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: 0.5s;
+        }
+        
+        .news-card:hover .card-thumb img { transform: scale(1.1); }
+
+        .card-tag {
+            position: absolute;
+            top: 15px; left: 15px;
+            background-color: var(--tag-bg);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 12px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            z-index: 2;
+            letter-spacing: 0.5px;
+        }
+
+        /* Card Content */
+        .card-body {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-date {
+            font-size: 12px; color: #999;
+            margin-bottom: 10px;
+            display: flex; align-items: center; gap: 6px;
+        }
+
+        .card-title {
+            font-size: 18px; line-height: 1.4;
+            margin-bottom: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .card-title a:hover { color: var(--accent-color); }
+
+        .card-excerpt {
+            font-size: 13px; color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex: 1;
+            /* Membatasi teks jadi 3 baris */
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Read More Button Style */
+        .btn-read-more {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1565C0; /* Biru seperti referensi, atau pakai var(--accent-color) */
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex; align-items: center; gap: 5px;
+            margin-top: auto;
+        }
+        .btn-read-more:hover { text-decoration: underline; }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+            gap: 8px;
+        }
+
+        .page-link {
+            width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid #ddd;
+            background: #fff;
+            color: var(--text-dark);
+            font-size: 14px;
+            border-radius: 4px; /* Kotak rounded sedikit */
+            transition: 0.3s;
+        }
+
+        .page-link:hover, .page-link.active {
+            background-color: var(--text-dark); /* Biru tua/Hitam */
+            color: #fff;
+            border-color: var(--text-dark);
+        }
+
+        /* --- 5. FOOTER --- */
+        footer {
+            background: #fff; padding: 40px 0;
+            text-align: center; border-top: 1px solid #eee;
+            font-size: 13px; color: #888;
+            margin-top: 0;
+        }
+
+        /* --- 6. MOBILE RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .news-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner { padding: 0 10px; }
+            .mobile-toggle { display: block; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 70%; height: 100vh;
+                background: #fff; flex-direction: column; justify-content: center; align-items: center;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: 0.3s; z-index: 1001;
+            }
+            .nav-links.active { right: 0; }
+            .news-grid { grid-template-columns: 1fr; }
+            .page-title { font-size: 28px; }
+        }
+
+        /* Floating Buttons */
+        .floating-container { position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 999; }
+        .float-btn { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: 0.3s; }
+        .btn-wa { background-color: var(--wa-green); }
+        .btn-top { background-color: var(--text-dark); opacity: 0; visibility: hidden; }
+        .btn-top.show { opacity: 1; visibility: visible; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-circle-notch"></i> UIXSHUVO
+            </a>
+
+            <div id="menuOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; display:none;"></div>
+
+            <nav class="nav-links" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="collection.html">Collection</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div style="display:flex; align-items:center; gap:20px;">
+                <div class="header-icons">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header-section">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">BERANDA</a> <span>/</span> ARTIKEL
+            </div>
+            <h1 class="page-title">Info Skincare & Berita Terbaru</h1>
+        </div>
+    </div>
+
+    <section class="blog-listing">
+        <div class="container">
+            
+            <div class="news-grid">
+                
+                <article class="news-card">
+                    <div class="card-thumb">
+                        <span class="card-tag">EDUKASI</span>
+                        <a href="blog-skin-barrier.html">
+                            <img src="https://images.unsplash.com/photo-1556228720-1987bad6985c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Skin Barrier">
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date"><i class="fa-regular fa-calendar"></i> 21 Jan 2026</div>
+                        <h4 class="card-title"><a href="blog-skin-barrier.html">Panduan Lengkap Memperbaiki Skin Barrier Rusak</a></h4>
+                        <p class="card-excerpt">Jangan panik! Skin barrier rusak bisa diperbaiki. Ikuti langkah-langkah 'Back to Basic' berikut ini untuk kulit sehat kembali...</p>
+                        <a href="blog-spot-panduan.html" class="btn-read-more">BACA SELENGKAPNYA »</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="card-thumb">
+                        <span class="card-tag" style="background-color: #1976D2;">BAHAN AKTIF</span>
+                        <a href="blog-niacinamide.html">
+                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Niacinamide">
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date"><i class="fa-regular fa-calendar"></i> 25 Jan 2026</div>
+                        <h4 class="card-title"><a href="blog-niacinamide.html">Manfaat Niacinamide untuk Kulit Berjerawat</a></h4>
+                        <p class="card-excerpt">Niacinamide bukan hanya untuk mencerahkan, tapi juga ampuh mengontrol minyak dan meredakan peradangan pada kulit...</p>
+                        <a href="blog-spot-manfaat.html" class="btn-read-more">BACA SELENGKAPNYA »</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="card-thumb">
+                        <span class="card-tag">TIPS</span>
+                        <a href="blog-double-cleansing.html">
+                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdd403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Double Cleansing">
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date"><i class="fa-regular fa-calendar"></i> 26 Jan 2026</div>
+                        <h4 class="card-title"><a href="blog-double-cleansing.html">Pentingnya Double Cleansing Setiap Malam</a></h4>
+                        <p class="card-excerpt">Cuci muka saja tidak cukup! Sisa sunscreen dan debu bisa menyumbat pori jika tidak dibersihkan dengan metode...</p>
+                        <a href="blog-spot-pentingnya.html" class="btn-read-more">BACA SELENGKAPNYA »</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="card-thumb">
+                        <span class="card-tag" style="background-color: #388E3C;">PRODUK</span>
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Moisturizer">
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date"><i class="fa-regular fa-calendar"></i> 28 Jan 2026</div>
+                        <h4 class="card-title"><a href="#">Cara Memilih Moisturizer Sesuai Jenis Kulit</a></h4>
+                        <p class="card-excerpt">Jangan salah pilih pelembap. Kenali perbedaan tekstur gel, krim, dan lotion agar kulit tetap terhidrasi tanpa rasa lengket...</p>
+                        <a href="blog-spot-cara.html" class="btn-read-more">BACA SELENGKAPNYA »</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="card-thumb">
+                        <span class="card-tag">EDUKASI</span>
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1571781565036-d3f75df02f98?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sunscreen">
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date"><i class="fa-regular fa-calendar"></i> 30 Jan 2026</div>
+                        <h4 class="card-title"><a href="#">Mitos vs Fakta: Penggunaan Sunscreen di Dalam Ruangan</a></h4>
+                        <p class="card-excerpt">Apakah perlu pakai sunscreen meski di rumah saja? Simak penjelasan ahli dermatologi mengenai bahaya sinar UV yang menembus kaca...</p>
+                        <a href="#" class="btn-read-more">BACA SELENGKAPNYA »</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="card-thumb">
+                        <span class="card-tag">TIPS</span>
+                        <a href="#">
+                            <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Face Oil">
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date"><i class="fa-regular fa-calendar"></i> 02 Feb 2026</div>
+                        <h4 class="card-title"><a href="#">Kapan Waktu Terbaik Menggunakan Face Oil?</a></h4>
+                        <p class="card-excerpt">Face oil bisa menjadi game changer untuk kulit kering. Pelajari urutan pemakaian yang benar agar tidak menyumbat pori-pori...</p>
+                        <a href="#" class="btn-read-more">BACA SELENGKAPNYA »</a>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link">Next »</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 UIXSHUVO Skincare. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="floating-container">
+        <a href="#top" class="float-btn btn-top" id="btnTop"><i class="fa-solid fa-arrow-up"></i></a>
+        <a href="https://wa.me/628123456789" target="_blank" class="float-btn btn-wa"><i class="fa-brands fa-whatsapp" style="font-size: 28px;"></i></a>
+
+    </div>
+
+    <script>
+        // Header Logic
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const toggleIcon = mobileToggle.querySelector('i');
+
+        function toggleMenu() {
+            navMenu.classList.toggle('active');
+            if(navMenu.classList.contains('active')){
+                menuOverlay.style.display = 'block';
+                toggleIcon.classList.remove('fa-bars'); toggleIcon.classList.add('fa-xmark');
+            } else {
+                menuOverlay.style.display = 'none';
+                toggleIcon.classList.remove('fa-xmark'); toggleIcon.classList.add('fa-bars');
+            }
+        }
+
+        mobileToggle.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+
+        // Back to Top
+        const btnTop = document.getElementById("btnTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btnTop.classList.add("show");
+            } else {
+                btnTop.classList.remove("show");
+            }
+        };
+    </script>
+</body>
+</html>

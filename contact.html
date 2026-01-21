@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SISUSO Skincare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GLOBAL VARIABLES & RESET (KONSISTEN) --- */
+        :root {
+            --bg-color: #FDFBF7;
+            --text-dark: #2C2C2C;
+            --text-light: #666666;
+            --accent-color: #333333;
+            --border-color: #E0E0E0;
+            --wa-green: #25D366;
+            --input-bg: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 { font-family: 'Playfair Display', serif; color: var(--text-dark); }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- HEADER --- */
+        header {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid transparent;
+        }
+
+        .logo { font-size: 24px; font-weight: 700; letter-spacing: 1px; display: flex; align-items: center; gap: 5px; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-size: 14px; font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { color: #000; font-weight: 600; text-decoration: underline; }
+        .header-icons { display: flex; gap: 20px; font-size: 18px; cursor: pointer; }
+
+        /* --- PAGE TITLE --- */
+        .page-header {
+            text-align: center;
+            padding: 60px 0 40px;
+            background: linear-gradient(to bottom, #FDFBF7, #F2ECE4);
+            margin-bottom: 50px;
+        }
+        .page-header h1 { font-size: 48px; margin-bottom: 10px; }
+        .page-header p { color: var(--text-light); font-size: 14px; max-width: 500px; margin: 0 auto; line-height: 1.6; }
+
+        /* --- CONTACT SECTION --- */
+        .contact-wrapper {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        /* Left Side: Info */
+        .contact-info {
+            flex: 1;
+            padding-right: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--text-dark);
+            flex-shrink: 0;
+        }
+
+        .info-text h4 { font-family: 'Poppins', sans-serif; font-size: 16px; margin-bottom: 5px; font-weight: 600; }
+        .info-text p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+
+        .social-links { margin-top: 50px; }
+        .social-links h4 { font-family: 'Poppins', sans-serif; font-size: 16px; margin-bottom: 15px; }
+        .social-icons { display: flex; gap: 15px; }
+        .social-icons a {
+            width: 40px; height: 40px;
+            background: #fff; border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: 0.3s;
+        }
+        .social-icons a:hover { background: var(--text-dark); color: #fff; transform: translateY(-3px); }
+
+        /* Right Side: Form */
+        .contact-form {
+            flex: 1.5;
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 8px; color: var(--text-dark); }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background-color: #FAFAFA;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--text-dark);
+            background-color: #fff;
+        }
+
+        textarea.form-control { resize: none; height: 150px; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--text-dark);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover { background-color: #000; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        /* --- MAP SECTION --- */
+        .map-section {
+            margin-bottom: 60px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            height: 400px;
+        }
+        
+        iframe { width: 100%; height: 100%; border: 0; }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* --- FLOATING BUTTONS --- */
+        .floating-container {
+            position: fixed; bottom: 30px; right: 30px;
+            display: flex; flex-direction: column; gap: 15px; z-index: 999;
+        }
+        .float-btn {
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s; cursor: pointer;
+        }
+        .float-btn:hover { transform: scale(1.1); }
+        .btn-wa { background-color: var(--wa-green); }
+        .btn-top { background-color: var(--text-dark); opacity: 0; visibility: hidden; transition: 0.3s; }
+        .btn-top.show { opacity: 1; visibility: visible; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .contact-wrapper { flex-direction: column; gap: 30px; }
+            .contact-info { padding-right: 0; }
+            .contact-form { padding: 30px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+<style>
+    /* --- HEADER STYLES (Mobile Ready) --- */
+    header {
+        padding: 20px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid transparent;
+        position: relative;
+        z-index: 1000; /* Pastikan di atas elemen lain */
+        background: var(--bg-color, #FDFBF7); /* Menyesuaikan background halaman */
+    }
+
+    /* Logo */
+    .logo {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-dark, #2C2C2C);
+        z-index: 1002; /* Agar tetap bisa diklik saat menu buka */
+    }
+
+    /* Desktop Navigation */
+    .nav-links {
+        display: flex;
+        gap: 30px;
+        transition: 0.3s ease-in-out;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-dark, #2C2C2C);
+        position: relative;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+        font-weight: 600;
+        color: #000;
+    }
+
+    /* Garis bawah animasi saat hover */
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 1px;
+        bottom: -2px;
+        left: 0;
+        background-color: #000;
+        transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after, .nav-links a.active::after {
+        width: 100%;
+    }
+
+    /* Icons (Search/Bag) */
+    .header-icons {
+        display: flex;
+        gap: 20px;
+        font-size: 18px;
+        cursor: pointer;
+        color: var(--text-dark, #2C2C2C);
+    }
+
+    /* Hamburger Menu (Hidden on Desktop) */
+    .mobile-toggle {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+        z-index: 1002;
+        color: var(--text-dark, #2C2C2C);
+    }
+
+    /* --- MOBILE STYLES (@media) --- */
+    @media (max-width: 768px) {
+        
+        /* Tampilkan tombol hamburger */
+        .mobile-toggle {
+            display: block;
+        }
+
+        /* Sembunyikan Navigasi Desktop & Ubah jadi Sidebar */
+        .nav-links {
+            position: fixed;
+            top: 0;
+            right: -100%; /* Sembunyi di kanan layar */
+            width: 70%; /* Lebar sidebar */
+            height: 100vh;
+            background-color: #fff;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            gap: 40px;
+            z-index: 1001;
+        }
+
+        /* Class untuk memunculkan menu */
+        .nav-links.active {
+            right: 0;
+        }
+
+        /* Gaya link di mobile lebih besar */
+        .nav-links a {
+            font-size: 18px;
+            font-family: 'Playfair Display', serif; /* Font elegan untuk menu */
+        }
+
+        /* Overlay gelap saat menu terbuka */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            backdrop-filter: blur(2px);
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Sembunyikan ikon desktop search/bag jika terlalu sempit (Opsional) */
+        /* .header-icons { display: none; } */ 
+    }
+</style>
+
+<div class="container">
+    <header id="siteHeader">
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-circle-notch"></i> SUSISO
+        </a>
+
+        <div class="menu-overlay" id="menuOverlay"></div>
+
+        <nav class="nav-links" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="blog-spot.html">Blog</a>
+            <a href="contact.html">Contact</a>
+            
+            <div style="display: flex; gap: 15px; margin-top: 20px;" class="mobile-only-btns">
+                </div>
+        </nav>
+
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <div class="header-icons">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+</div>
+
+<script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const toggleIcon = mobileToggle.querySelector('i');
+
+    // Fungsi Buka/Tutup Menu
+    function toggleMenu() {
+        navMenu.classList.toggle('active');
+        menuOverlay.classList.toggle('active');
+
+        // Ganti Icon Garis Tiga (Bars) jadi Silang (X)
+        if (navMenu.classList.contains('active')) {
+            toggleIcon.classList.remove('fa-bars');
+            toggleIcon.classList.add('fa-xmark');
+        } else {
+            toggleIcon.classList.remove('fa-xmark');
+            toggleIcon.classList.add('fa-bars');
+        }
+    }
+
+    // Event Listeners
+    mobileToggle.addEventListener('click', toggleMenu);
+    menuOverlay.addEventListener('click', toggleMenu); // Tutup saat klik di luar menu
+
+    // Tandai Menu Aktif Berdasarkan URL Halaman
+    const currentLocation = location.href;
+    const menuItem = document.querySelectorAll('.nav-links a');
+    const menuLength = menuItem.length;
+    for (let i = 0; i < menuLength; i++) {
+        if (menuItem[i].href === currentLocation) {
+            menuItem[i].className = "active";
+        }
+    }
+</script>    </div>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Get In Touch</h1>
+            <p>We'd love to hear from you. Whether you have a question about our products, need skin advice, or just want to say hi.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="contact-wrapper">
+            
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p style="color: #666; font-size: 14px; margin-bottom: 30px; margin-top: 10px;">
+                    Fill up the form and our team will get back to you within 24 hours.
+                </p>
+
+                <div class="info-item">
+                    <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="info-text">
+                        <h4>Our Store</h4>
+                        <p>Jl. Trawas - Pacet No. 88,<br>Mojokerto, Jawa Timur, Indonesia</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
+                    <div class="info-text">
+                        <h4>Phone Number</h4>
+                        <p>+62 812 3456 7890<br>+62 821 0000 1111</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+                    <div class="info-text">
+                        <h4>Email Address</h4>
+                        <p>hello@sisuso.com<br>support@sisuso.com</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3 style="margin-bottom: 25px;">Send Us a Message</h3>
+                <form action="#">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" class="form-control" placeholder="Product inquiry, partnership, etc">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="form-control" placeholder="How can we help you?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Send Message <i class="fa-regular fa-paper-plane" style="margin-left: 5px;"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="map-section">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3954.915000965306!2d112.5977931758807!3d-7.660000092356138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e78783636731671%3A0x62804f981297750!2sTrawas%2C%20Mojokerto%20Regency%2C%20East%20Java!5e0!3m2!1sen!2sid!4v1705800000000!5m2!1sen!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+
+   <style>
+    /* CTA Section (Newsletter) - Melayang di atas footer */
+    .footer-cta {
+        background-color: var(--text-dark, #2C2C2C); /* Fallback color jika variabel tidak ada */
+        color: white;
+        border-radius: 30px;
+        padding: 3.5rem 2rem;
+        text-align: center;
+        position: relative;
+        margin: 0 auto -60px; /* Overlap effect ke bawah */
+        max-width: 900px;
+        z-index: 10;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .footer-cta h3 {
+        font-family: 'Playfair Display', serif;
+        color: #fff;
+        margin-bottom: 15px;
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+
+    .footer-cta p {
+        font-family: 'Poppins', sans-serif;
+        font-size: 14px;
+        color: #ccc;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    .newsletter-form {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .newsletter-input {
+        padding: 15px 25px;
+        border-radius: 50px;
+        border: none;
+        flex: 1;
+        font-family: 'Poppins', sans-serif;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .btn-subscribe {
+        padding: 15px 35px;
+        background-color: var(--bg-color, #FDFBF7); /* Cream */
+        color: var(--text-dark, #2C2C2C);
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    .btn-subscribe:hover {
+        transform: scale(1.05);
+        background-color: #fff;
+        box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+    }
+
+    /* Main Footer Area */
+    footer {
+        background: #fff;
+        padding-top: 100px; /* Ruang ekstra untuk CTA yang overlap */
+        padding-bottom: 40px;
+        border-top: 1px solid var(--border-color, #E0E0E0);
+        margin-top: 80px; /* Jarak dari konten atas */
+        position: relative;
+        z-index: 1;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr; /* Layout kolom custom */
+        gap: 40px;
+        margin-bottom: 60px;
+    }
+
+    .footer-col h5 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        margin-bottom: 25px;
+        font-size: 20px;
+        color: var(--text-dark, #2C2C2C);
+        letter-spacing: 1px;
+    }
+
+    .footer-col h6 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: 16px;
+        color: var(--text-dark, #2C2C2C);
+    }
+
+    .footer-desc {
+        color: var(--text-light, #666);
+        font-size: 14px;
+        line-height: 1.8;
+        max-width: 90%;
+    }
+
+    .list-unstyled { list-style: none; padding: 0; }
+
+    .footer-links li { margin-bottom: 12px; }
+
+    .footer-links a {
+        color: var(--text-light, #666);
+        font-size: 14px;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+
+    .footer-links a:hover {
+        color: var(--text-dark, #2C2C2C);
+        text-decoration: underline;
+    }
+
+    /* App Buttons */
+    .app-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-app {
+        padding: 10px 15px;
+        border: 1px solid var(--text-dark, #2C2C2C);
+        background: transparent;
+        color: var(--text-dark, #2C2C2C);
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-app:hover {
+        background: var(--text-dark, #2C2C2C);
+        color: #fff;
+    }
+
+    /* Copyright */
+    .copyright {
+        border-top: 1px solid #f0f0f0;
+        padding-top: 30px;
+        text-align: center;
+        font-size: 13px;
+        color: #999;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+        .footer-cta { margin: 0 20px -60px; }
+    }
+
+    @media (max-width: 600px) {
+        .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 30px; }
+        .footer-desc { max-width: 100%; margin: 0 auto; }
+        .app-buttons { justify-content: center; }
+        .newsletter-form { flex-direction: column; }
+        .btn-subscribe { width: 100%; }
+    }
+</style>
+
+<div class="container">
+    <div class="footer-cta">
+        <h3>Join Our Community</h3>
+        <p>Get 10% off your first order and exclusive skincare tips directly to your inbox.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email address" class="newsletter-input" required>
+            <button type="submit" class="btn-subscribe">Subscribe</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            
+            <div class="footer-col">
+                <h5><i class="fa-solid fa-circle-notch"></i> SUSISO</h5>
+                <p class="footer-desc">
+                    Experience the purity of nature. We provide organic, cruelty-free, and vegan skincare products designed to heal and protect your skin barrier.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h6>Company</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="index.html">About Us</a></li>
+                    <li><a href="collection.html">Our Collection</a></li>
+                    <li><a href="blog.html">Blog & Tips</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h6>Support</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h6>Get the App</h6>
+                <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Shop easier with our mobile app.</p>
+                <div class="app-buttons">
+                    <button class="btn-app"><i class="fa-brands fa-apple"></i> App Store</button>
+                    <button class="btn-app"><i class="fa-brands fa-google-play"></i> Google Play</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 SUSISO Skincare Inc. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+    <div class="floating-container">
+       
+        <a href="#top" class="float-btn btn-top" id="btnTop" title="Back to Top">
+            <i class="fa-solid fa-arrow-up"></i>
+             <a href="https://wa.me/628123456789" target="_blank" class="float-btn btn-wa" title="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp" style="font-size: 28px;"></i>
+        </a>
+        </a>
+    </div>
+
+    <script>
+        const btnTop = document.getElementById("btnTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btnTop.classList.add("show");
+            } else {
+                btnTop.classList.remove("show");
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection - SISUSO Skincare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GLOBAL VARIABLES & RESET (SAMA DENGAN LANDING PAGE) --- */
+        :root {
+            --bg-color: #FDFBF7;
+            --text-dark: #2C2C2C;
+            --text-light: #666666;
+            --accent-color: #333333;
+            --border-color: #E0E0E0;
+            --wa-green: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER (CONSISTENT) --- */
+        header {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid transparent;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-size: 14px; font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { color: #000; font-weight: 600; text-decoration: underline; }
+
+        .header-icons { display: flex; gap: 20px; font-size: 18px; cursor: pointer; }
+
+        /* --- PAGE HEADER BANNER --- */
+        .page-header {
+            text-align: center;
+            padding: 60px 0 40px;
+            background: linear-gradient(to bottom, #FDFBF7, #F2ECE4);
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 { font-size: 48px; margin-bottom: 10px; }
+        .page-header p { color: var(--text-light); font-size: 14px; }
+
+        /* --- COLLECTION LAYOUT (SIDEBAR + GRID) --- */
+        .collection-layout {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        /* Sidebar Filters */
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+        }
+
+        .filter-group { margin-bottom: 30px; }
+        .filter-title { font-size: 18px; margin-bottom: 15px; font-weight: 600; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        
+        .category-list li { margin-bottom: 10px; }
+        .category-list a {
+            font-size: 14px;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+        }
+        .category-list a:hover { color: var(--text-dark); transform: translateX(5px); }
+        .category-list span { font-size: 12px; color: #999; }
+
+        /* Price Range (Visual Only) */
+        .price-range input { width: 100%; margin-top: 10px; accent-color: var(--text-dark); }
+        .price-labels { display: flex; justify-content: space-between; font-size: 12px; margin-top: 5px; color: var(--text-light); }
+
+        /* Main Content */
+        .main-content { flex: 1; }
+
+        /* Sort Bar */
+        .sort-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-count { font-size: 14px; color: var(--text-light); }
+        .sort-options select {
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 5px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 Kolom */
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transform: translateY(-5px);
+        }
+
+        /* Badges (New/Sale) */
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 12px;
+            font-size: 10px;
+            font-weight: 600;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge-new { background-color: #E3F2FD; color: #1565C0; }
+        .badge-sale { background-color: #FFEBEE; color: #C62828; }
+
+        .product-img {
+            height: 220px;
+            width: 100%;
+            object-fit: contain;
+            margin-bottom: 20px;
+            transition: transform 0.5s;
+        }
+        .product-card:hover .product-img { transform: scale(1.05); }
+
+        .product-cat {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #999;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+
+        .product-price {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+        .old-price { text-decoration: line-through; color: #ccc; margin-right: 5px; font-size: 13px; }
+
+        .btn-add {
+            padding: 10px 25px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-add:hover {
+            background-color: var(--text-dark);
+            color: #fff;
+            border-color: var(--text-dark);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            gap: 10px;
+        }
+
+        .page-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .page-link:hover, .page-link.active {
+            background-color: var(--text-dark);
+            color: #fff;
+            border-color: var(--text-dark);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* --- FLOATING BUTTONS --- */
+        .floating-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+        }
+
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .float-btn:hover { transform: scale(1.1); }
+        .btn-wa { background-color: var(--wa-green); }
+        .btn-top {
+            background-color: var(--text-dark);
+            opacity: 0; visibility: hidden;
+            transition: 0.3s;
+        }
+        .btn-top.show { opacity: 1; visibility: visible; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .collection-layout { flex-direction: column; }
+            .sidebar { width: 100%; margin-bottom: 20px; }
+            .product-grid { grid-template-columns: repeat(1, 1fr); }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+<style>
+    /* --- HEADER STYLES (Mobile Ready) --- */
+    header {
+        padding: 20px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid transparent;
+        position: relative;
+        z-index: 1000; /* Pastikan di atas elemen lain */
+        background: var(--bg-color, #FDFBF7); /* Menyesuaikan background halaman */
+    }
+
+    /* Logo */
+    .logo {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-dark, #2C2C2C);
+        z-index: 1002; /* Agar tetap bisa diklik saat menu buka */
+    }
+
+    /* Desktop Navigation */
+    .nav-links {
+        display: flex;
+        gap: 30px;
+        transition: 0.3s ease-in-out;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-dark, #2C2C2C);
+        position: relative;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+        font-weight: 600;
+        color: #000;
+    }
+
+    /* Garis bawah animasi saat hover */
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 1px;
+        bottom: -2px;
+        left: 0;
+        background-color: #000;
+        transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after, .nav-links a.active::after {
+        width: 100%;
+    }
+
+    /* Icons (Search/Bag) */
+    .header-icons {
+        display: flex;
+        gap: 20px;
+        font-size: 18px;
+        cursor: pointer;
+        color: var(--text-dark, #2C2C2C);
+    }
+
+    /* Hamburger Menu (Hidden on Desktop) */
+    .mobile-toggle {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+        z-index: 1002;
+        color: var(--text-dark, #2C2C2C);
+    }
+
+    /* --- MOBILE STYLES (@media) --- */
+    @media (max-width: 768px) {
+        
+        /* Tampilkan tombol hamburger */
+        .mobile-toggle {
+            display: block;
+        }
+
+        /* Sembunyikan Navigasi Desktop & Ubah jadi Sidebar */
+        .nav-links {
+            position: fixed;
+            top: 0;
+            right: -100%; /* Sembunyi di kanan layar */
+            width: 70%; /* Lebar sidebar */
+            height: 100vh;
+            background-color: #fff;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            gap: 40px;
+            z-index: 1001;
+        }
+
+        /* Class untuk memunculkan menu */
+        .nav-links.active {
+            right: 0;
+        }
+
+        /* Gaya link di mobile lebih besar */
+        .nav-links a {
+            font-size: 18px;
+            font-family: 'Playfair Display', serif; /* Font elegan untuk menu */
+        }
+
+        /* Overlay gelap saat menu terbuka */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            backdrop-filter: blur(2px);
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Sembunyikan ikon desktop search/bag jika terlalu sempit (Opsional) */
+        /* .header-icons { display: none; } */ 
+    }
+</style>
+
+<div class="container">
+    <header id="siteHeader">
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-circle-notch"></i> SUSISO
+        </a>
+
+        <div class="menu-overlay" id="menuOverlay"></div>
+
+        <nav class="nav-links" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="blog-spot.html">Blog</a>
+            <a href="contact.html">Contact</a>
+            
+            <div style="display: flex; gap: 15px; margin-top: 20px;" class="mobile-only-btns">
+                </div>
+        </nav>
+
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <div class="header-icons">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+</div>
+
+<script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const toggleIcon = mobileToggle.querySelector('i');
+
+    // Fungsi Buka/Tutup Menu
+    function toggleMenu() {
+        navMenu.classList.toggle('active');
+        menuOverlay.classList.toggle('active');
+
+        // Ganti Icon Garis Tiga (Bars) jadi Silang (X)
+        if (navMenu.classList.contains('active')) {
+            toggleIcon.classList.remove('fa-bars');
+            toggleIcon.classList.add('fa-xmark');
+        } else {
+            toggleIcon.classList.remove('fa-xmark');
+            toggleIcon.classList.add('fa-bars');
+        }
+    }
+
+    // Event Listeners
+    mobileToggle.addEventListener('click', toggleMenu);
+    menuOverlay.addEventListener('click', toggleMenu); // Tutup saat klik di luar menu
+
+    // Tandai Menu Aktif Berdasarkan URL Halaman
+    const currentLocation = location.href;
+    const menuItem = document.querySelectorAll('.nav-links a');
+    const menuLength = menuItem.length;
+    for (let i = 0; i < menuLength; i++) {
+        if (menuItem[i].href === currentLocation) {
+            menuItem[i].className = "active";
+        }
+    }
+</script>    </div>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Collection</h1>
+            <p>Discover the purity of nature for your daily skincare routine.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="collection-layout">
+            
+            <aside class="sidebar">
+                <div class="filter-group">
+                    <h3 class="filter-title">Categories</h3>
+                    <ul class="category-list">
+                        <li><a href="#">All Products <span>(24)</span></a></li>
+                        <li><a href="#">Face Serums <span>(8)</span></a></li>
+                        <li><a href="#">Moisturizers <span>(5)</span></a></li>
+                        <li><a href="#">Toners <span>(4)</span></a></li>
+                        <li><a href="#">Face Masks <span>(3)</span></a></li>
+                        <li><a href="#">Sunscreen <span>(4)</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="filter-group">
+                    <h3 class="filter-title">Filter by Price</h3>
+                    <input type="range" min="0" max="100" value="50" class="price-range">
+                    <div class="price-labels">
+                        <span>$0</span>
+                        <span>$100+</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3 class="filter-title">Skin Type</h3>
+                    <ul class="category-list">
+                        <li><a href="#"><i class="fa-regular fa-square"></i> Dry Skin</a></li>
+                        <li><a href="#"><i class="fa-regular fa-square"></i> Oily Skin</a></li>
+                        <li><a href="#"><i class="fa-regular fa-square"></i> Sensitive</a></li>
+                        <li><a href="#"><i class="fa-regular fa-square"></i> Combination</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                
+                <div class="sort-bar">
+                    <span class="result-count">Showing 1-9 of 24 results</span>
+                    <div class="sort-options">
+                        <select>
+                            <option>Sort by: Popularity</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Newest First</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="product-grid">
+                    
+                    <div class="product-card">
+                        <span class="badge badge-new">New</span>
+                        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="product-img" alt="Product">
+                        <div class="product-cat">Serum</div>
+                        <h4 class="product-title">Natural Niacinamide</h4>
+                        <p class="product-price">$24.00</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfbc8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="product-img" alt="Product">
+                        <div class="product-cat">Toner</div>
+                        <h4 class="product-title">Green Tea Toner</h4>
+                        <p class="product-price">$18.00</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <span class="badge badge-sale">-10%</span>
+                        <img src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="product-img" alt="Product">
+                        <div class="product-cat">Essence</div>
+                        <h4 class="product-title">Hydrating Essence</h4>
+                        <p class="product-price"><span class="old-price">$35.00</span> $30.00</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="product-img" alt="Product">
+                        <div class="product-cat">Serum</div>
+                        <h4 class="product-title">Vitamin C Serum</h4>
+                        <p class="product-price">$28.00</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="product-img" alt="Product">
+                        <div class="product-cat">Cream</div>
+                        <h4 class="product-title">Night Repair Cream</h4>
+                        <p class="product-price">$45.00</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <span class="badge badge-new">Hot</span>
+                        <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="product-img" alt="Product">
+                        <div class="product-cat">Cleanser</div>
+                        <h4 class="product-title">Gentle Foam Cleanser</h4>
+                        <p class="product-price">$15.00</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1571781565036-d3f75df02f98?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="product-img" alt="Product">
+                        <div class="product-cat">Mask</div>
+                        <h4 class="product-title">Rose Clay Mask</h4>
+                        <p class="product-price">$22.00</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="product-img" alt="Product">
+                        <div class="product-cat">Oil</div>
+                        <h4 class="product-title">Jojoba Face Oil</h4>
+                        <p class="product-price">$32.00</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card">
+                        <span class="badge badge-sale">-20%</span>
+                        <img src="https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" class="product-img" alt="Product">
+                        <div class="product-cat">Set</div>
+                        <h4 class="product-title">Complete Glow Set</h4>
+                        <p class="product-price"><span class="old-price">$100.00</span> $80.00</p>
+                        <button class="btn-add">Add to Cart</button>
+                    </div>
+
+                </div>
+
+                <div class="pagination">
+                    <a class="page-link active">1</a>
+                    <a class="page-link">2</a>
+                    <a class="page-link">3</a>
+                    <a class="page-link"><i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+   <style>
+    /* CTA Section (Newsletter) - Melayang di atas footer */
+    .footer-cta {
+        background-color: var(--text-dark, #2C2C2C); /* Fallback color jika variabel tidak ada */
+        color: white;
+        border-radius: 30px;
+        padding: 3.5rem 2rem;
+        text-align: center;
+        position: relative;
+        margin: 0 auto -60px; /* Overlap effect ke bawah */
+        max-width: 900px;
+        z-index: 10;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .footer-cta h3 {
+        font-family: 'Playfair Display', serif;
+        color: #fff;
+        margin-bottom: 15px;
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+
+    .footer-cta p {
+        font-family: 'Poppins', sans-serif;
+        font-size: 14px;
+        color: #ccc;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    .newsletter-form {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .newsletter-input {
+        padding: 15px 25px;
+        border-radius: 50px;
+        border: none;
+        flex: 1;
+        font-family: 'Poppins', sans-serif;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .btn-subscribe {
+        padding: 15px 35px;
+        background-color: var(--bg-color, #FDFBF7); /* Cream */
+        color: var(--text-dark, #2C2C2C);
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    .btn-subscribe:hover {
+        transform: scale(1.05);
+        background-color: #fff;
+        box-shadow: 0 5px 15px rgba(255,255,255,0.2);
+    }
+
+    /* Main Footer Area */
+    footer {
+        background: #fff;
+        padding-top: 100px; /* Ruang ekstra untuk CTA yang overlap */
+        padding-bottom: 40px;
+        border-top: 1px solid var(--border-color, #E0E0E0);
+        margin-top: 80px; /* Jarak dari konten atas */
+        position: relative;
+        z-index: 1;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr; /* Layout kolom custom */
+        gap: 40px;
+        margin-bottom: 60px;
+    }
+
+    .footer-col h5 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        margin-bottom: 25px;
+        font-size: 20px;
+        color: var(--text-dark, #2C2C2C);
+        letter-spacing: 1px;
+    }
+
+    .footer-col h6 {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: 16px;
+        color: var(--text-dark, #2C2C2C);
+    }
+
+    .footer-desc {
+        color: var(--text-light, #666);
+        font-size: 14px;
+        line-height: 1.8;
+        max-width: 90%;
+    }
+
+    .list-unstyled { list-style: none; padding: 0; }
+
+    .footer-links li { margin-bottom: 12px; }
+
+    .footer-links a {
+        color: var(--text-light, #666);
+        font-size: 14px;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+
+    .footer-links a:hover {
+        color: var(--text-dark, #2C2C2C);
+        text-decoration: underline;
+    }
+
+    /* App Buttons */
+    .app-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-app {
+        padding: 10px 15px;
+        border: 1px solid var(--text-dark, #2C2C2C);
+        background: transparent;
+        color: var(--text-dark, #2C2C2C);
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-app:hover {
+        background: var(--text-dark, #2C2C2C);
+        color: #fff;
+    }
+
+    /* Copyright */
+    .copyright {
+        border-top: 1px solid #f0f0f0;
+        padding-top: 30px;
+        text-align: center;
+        font-size: 13px;
+        color: #999;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+        .footer-cta { margin: 0 20px -60px; }
+    }
+
+    @media (max-width: 600px) {
+        .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 30px; }
+        .footer-desc { max-width: 100%; margin: 0 auto; }
+        .app-buttons { justify-content: center; }
+        .newsletter-form { flex-direction: column; }
+        .btn-subscribe { width: 100%; }
+    }
+</style>
+
+<div class="container">
+    <div class="footer-cta">
+        <h3>Join Our Community</h3>
+        <p>Get 10% off your first order and exclusive skincare tips directly to your inbox.</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email address" class="newsletter-input" required>
+            <button type="submit" class="btn-subscribe">Subscribe</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            
+            <div class="footer-col">
+                <h5><i class="fa-solid fa-circle-notch"></i> SUSISO</h5>
+                <p class="footer-desc">
+                    Experience the purity of nature. We provide organic, cruelty-free, and vegan skincare products designed to heal and protect your skin barrier.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h6>Company</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="index.html">About Us</a></li>
+                    <li><a href="collection.html">Our Collection</a></li>
+                    <li><a href="blog.html">Blog & Tips</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h6>Support</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h6>Get the App</h6>
+                <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Shop easier with our mobile app.</p>
+                <div class="app-buttons">
+                    <button class="btn-app"><i class="fa-brands fa-apple"></i> App Store</button>
+                    <button class="btn-app"><i class="fa-brands fa-google-play"></i> Google Play</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 SUSISO Skincare Inc. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+    <div class="floating-container">
+        
+        <a href="#top" class="float-btn btn-top" id="btnTop" title="Back to Top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </a>
+        <a href="https://wa.me/628123456789" target="_blank" class="float-btn btn-wa" title="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp" style="font-size: 28px;"></i>
+        </a>
+    </div>
+
+    <script>
+        const btnTop = document.getElementById("btnTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btnTop.classList.add("show");
+            } else {
+                btnTop.classList.remove("show");
+            }
+        };
+    </script>
+</body>
+</html>
